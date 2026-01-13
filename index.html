@@ -50,11 +50,11 @@
           navigator.serviceWorker
             .register('/sw.js')
             .then((registration) => {
-              console.log('Service Worker registered with scope:', registration.scope);
+              console.log('PWA: Service Worker active');
             })
             .catch((error) => {
               // Silent fail to ensure app usability
-              console.warn('PWA: Service Worker offline support restricted');
+              console.warn('PWA: Offline mode limited');
             });
         });
       }

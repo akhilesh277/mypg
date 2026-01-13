@@ -1,9 +1,10 @@
 {
   "name": "My PG",
   "short_name": "MyPG",
-  "description": "Manage your PG members and rent payments offline.",
+  "description": "Private offline PG management tool for owners.",
   "start_url": "/index.html",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#4f46e5",
   "icons": [
