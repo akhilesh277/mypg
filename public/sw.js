@@ -1,23 +1,25 @@
-const CACHE_NAME = 'mypg-v2-stable';
+const CACHE_NAME = 'mypg-v3-stable';
 const ASSETS_TO_CACHE = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+  '/',
+  '/index.html',
+  '/manifest.json',
+  '/icon-192.png',
+  '/icon-512.png'
 ];
 
-// Installation: Cache assets one by one to prevent total failure if one is missing
+// Installation: Cache assets with pre-verification to avoid 404 logging
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
       for (const url of ASSETS_TO_CACHE) {
         try {
-          await cache.add(url);
+          const response = await fetch(url, { cache: 'no-cache' });
+          if (response.ok) {
+            await cache.put(url, response);
+          }
         } catch (err) {
-          // Silent warning, doesn't stop SW from working
-          console.warn(`[SW] Skip caching failed resource: ${url}`);
+          // Silently fail to keep console clean and installation moving
         }
       }
     })
@@ -36,9 +38,8 @@ self.addEventListener('activate', (event) => {
   return self.clients.claim();
 });
 
-// Fetch: Safe network-first or cache-fallback logic
+// Fetch: Network-first with cache fallback
 self.addEventListener('fetch', (event) => {
-  // Only handle GET requests and local/safe resources
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
@@ -49,7 +50,6 @@ self.addEventListener('fetch', (event) => {
 
       return fetch(event.request)
         .then((networkResponse) => {
-          // Don't cache if not a successful response
           if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
             return networkResponse;
           }
@@ -57,19 +57,15 @@ self.addEventListener('fetch', (event) => {
           const responseToCache = networkResponse.clone();
           caches.open(CACHE_NAME).then((cache) => {
             cache.put(event.request, responseToCache);
-          }).catch(() => {/* Silent fail on put */});
+          }).catch(() => {});
 
           return networkResponse;
         })
         .catch(() => {
-          // Fallback if network fails and not in cache
           if (event.request.mode === 'navigate') {
-            return caches.match('./index.html');
+            return caches.match('/index.html');
           }
-          return new Response('Offline content unavailable.', {
-            status: 503,
-            statusText: 'Service Unavailable'
-          });
+          return new Response('Offline', { status: 503, statusText: 'Service Unavailable' });
         });
     })
   );

@@ -9,8 +9,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="theme-color" content="#4f46e5" />
-    <link rel="manifest" href="manifest.json" />
-    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
     <style>
       /* Base Reset and Layout */
       * {
@@ -54,7 +54,7 @@
             })
             .catch((error) => {
               // Silent fail to ensure app usability
-              console.warn('PWA: Service Worker offline support restricted:', error);
+              console.warn('PWA: Service Worker offline support restricted');
             });
         });
       }
