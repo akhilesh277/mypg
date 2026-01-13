@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mypg-v5-final';
+const CACHE_NAME = 'mypg-v6-stable';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -18,7 +18,7 @@ self.addEventListener('install', (event) => {
             await cache.put(url, response);
           }
         } catch (err) {
-          // Silently skip missing or unreachable assets to avoid console errors
+          // Silent verification failure to keep console clean
         }
       }
     })
