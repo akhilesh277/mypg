@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mypg-v4-clean';
+const CACHE_NAME = 'mypg-v5-final';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -13,13 +13,12 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE_NAME).then(async (cache) => {
       for (const url of ASSETS_TO_CACHE) {
         try {
-          // Verify asset existence before attempting to cache
           const response = await fetch(url, { cache: 'no-cache' });
           if (response && response.status === 200) {
             await cache.put(url, response);
           }
         } catch (err) {
-          // Silent failure: skip assets that aren't physically present on the server
+          // Silently skip missing or unreachable assets to avoid console errors
         }
       }
     })

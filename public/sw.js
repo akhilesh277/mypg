@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mypg-v4-clean';
+const CACHE_NAME = 'mypg-v5-final';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',

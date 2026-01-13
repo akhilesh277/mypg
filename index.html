@@ -49,12 +49,8 @@
         window.addEventListener('load', () => {
           navigator.serviceWorker
             .register('/sw.js')
-            .then((registration) => {
-              console.log('PWA: Service Worker active');
-            })
             .catch((error) => {
               // Silent fail to ensure app usability
-              console.warn('PWA: Offline mode limited');
             });
         });
       }
