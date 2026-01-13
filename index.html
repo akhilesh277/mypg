@@ -4,11 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>My PG</title>
+    <!-- Cross-platform PWA support -->
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="theme-color" content="#4f46e5" />
     <link rel="manifest" href="manifest.json" />
-    <link rel="apple-touch-icon" href="https://picsum.photos/192/192" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
     <style>
       /* Base Reset and Layout */
       * {
@@ -51,7 +53,8 @@
               console.log('Service Worker registered with scope:', registration.scope);
             })
             .catch((error) => {
-              console.error('Service Worker registration failed:', error);
+              // Silent fail to ensure app usability
+              console.warn('PWA: Service Worker offline support restricted:', error);
             });
         });
       }
