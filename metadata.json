@@ -1,0 +1,7 @@
+{
+  "name": "My PG",
+  "description": "A private, offline-first mobile PWA for PG owners to manage members and track monthly rent payments.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
